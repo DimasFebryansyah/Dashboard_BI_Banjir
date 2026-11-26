@@ -1,0 +1,246 @@
+prediction_id,observation_id,location_id,time_id,actual_banjir,predicted_banjir,risk_probability,predicted_trigger_label,predicted_scenario,decision_threshold,model_version,run_date,kabupaten_kota,kecamatan,lat,long,year,month,month_name,season,is_coastal_zone
+1,3,3,202201,0,0,0.2691,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2022,1,Januari,Musim Hujan,True
+2,18,18,202201,0,0,0.2416,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2022,1,Januari,Musim Hujan,True
+3,24,24,202201,0,0,0.1771,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2022,1,Januari,Musim Hujan,True
+4,25,25,202201,0,0,0.1035,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2022,1,Januari,Musim Hujan,True
+5,39,39,202201,0,0,0.1248,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2022,1,Januari,Musim Hujan,True
+6,40,40,202201,0,0,0.1189,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2022,1,Januari,Musim Hujan,True
+7,59,1,202202,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2022,2,Februari,Musim Hujan,True
+8,63,5,202202,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2022,2,Februari,Musim Hujan,True
+9,72,14,202202,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2022,2,Februari,Musim Hujan,True
+10,93,35,202202,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2022,2,Februari,Musim Hujan,True
+11,110,52,202202,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2022,2,Februari,Musim Hujan,True
+12,151,35,202203,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2022,3,Maret,Musim Hujan,True
+13,158,42,202203,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2022,3,Maret,Musim Hujan,True
+14,165,49,202203,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2022,3,Maret,Musim Hujan,True
+15,168,52,202203,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2022,3,Maret,Musim Hujan,True
+16,194,20,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2022,4,April,Musim Kemarau,True
+17,202,28,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2022,4,April,Musim Kemarau,True
+18,209,35,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2022,4,April,Musim Kemarau,True
+19,213,39,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2022,4,April,Musim Kemarau,True
+20,214,40,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2022,4,April,Musim Kemarau,True
+21,224,50,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2022,4,April,Musim Kemarau,True
+22,230,56,202204,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2022,4,April,Musim Kemarau,True
+23,249,17,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2022,5,Mei,Musim Kemarau,True
+24,252,20,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2022,5,Mei,Musim Kemarau,True
+25,254,22,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambunutara,-6.1927,107.0611,2022,5,Mei,Musim Kemarau,True
+26,257,25,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2022,5,Mei,Musim Kemarau,True
+27,258,26,202205,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2022,5,Mei,Musim Kemarau,True
+28,274,42,202205,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2022,5,Mei,Musim Kemarau,True
+29,277,45,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2022,5,Mei,Musim Kemarau,True
+30,284,52,202205,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2022,5,Mei,Musim Kemarau,True
+31,317,27,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2022,6,Juni,Musim Kemarau,True
+32,318,28,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2022,6,Juni,Musim Kemarau,True
+33,325,35,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2022,6,Juni,Musim Kemarau,True
+34,339,49,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2022,6,Juni,Musim Kemarau,True
+35,342,52,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2022,6,Juni,Musim Kemarau,True
+36,345,55,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2022,6,Juni,Musim Kemarau,True
+37,346,56,202206,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2022,6,Juni,Musim Kemarau,True
+38,351,3,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2022,7,Juli,Musim Kemarau,True
+39,353,5,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2022,7,Juli,Musim Kemarau,True
+40,359,11,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Karangbahagia,-6.2172,107.197,2022,7,Juli,Musim Kemarau,True
+41,371,23,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2022,7,Juli,Musim Kemarau,True
+42,374,26,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2022,7,Juli,Musim Kemarau,True
+43,376,28,202207,1,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2022,7,Juli,Musim Kemarau,True
+44,397,49,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2022,7,Juli,Musim Kemarau,True
+45,399,51,202207,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2022,7,Juli,Musim Kemarau,True
+46,418,12,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2022,8,Agustus,Musim Kemarau,True
+47,425,19,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukawangi,-6.1187,107.091,2022,8,Agustus,Musim Kemarau,True
+48,432,26,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2022,8,Agustus,Musim Kemarau,True
+49,433,27,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2022,8,Agustus,Musim Kemarau,True
+50,451,45,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2022,8,Agustus,Musim Kemarau,True
+51,462,56,202208,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2022,8,Agustus,Musim Kemarau,True
+52,477,13,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2022,9,September,Musim Kemarau,True
+53,482,18,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2022,9,September,Musim Kemarau,True
+54,492,28,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2022,9,September,Musim Kemarau,True
+55,505,41,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kresek,-6.1444,106.4044,2022,9,September,Musim Kemarau,True
+56,508,44,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mauk,-6.058,106.5207,2022,9,September,Musim Kemarau,True
+57,511,47,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pakuhaji,-6.0602,106.6063,2022,9,September,Musim Kemarau,True
+58,520,56,202209,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2022,9,September,Musim Kemarau,True
+59,542,20,202210,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2022,10,Oktober,Musim Hujan,True
+60,545,23,202210,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2022,10,Oktober,Musim Hujan,True
+61,561,39,202210,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2022,10,Oktober,Musim Hujan,True
+62,567,45,202210,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2022,10,Oktober,Musim Hujan,True
+63,578,56,202210,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2022,10,Oktober,Musim Hujan,True
+64,592,12,202211,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2022,11,November,Musim Hujan,True
+65,594,14,202211,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2022,11,November,Musim Hujan,True
+66,599,19,202211,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukawangi,-6.1187,107.091,2022,11,November,Musim Hujan,True
+67,652,14,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2022,12,Desember,Musim Hujan,True
+68,655,17,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2022,12,Desember,Musim Hujan,True
+69,661,23,202212,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2022,12,Desember,Musim Hujan,True
+70,662,24,202212,0,0,0.015,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2022,12,Desember,Musim Hujan,True
+71,664,26,202212,0,0,0.115,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2022,12,Desember,Musim Hujan,True
+72,673,35,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2022,12,Desember,Musim Hujan,True
+73,677,39,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2022,12,Desember,Musim Hujan,True
+74,683,45,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2022,12,Desember,Musim Hujan,True
+75,688,50,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2022,12,Desember,Musim Hujan,True
+76,689,51,202212,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2022,12,Desember,Musim Hujan,True
+77,690,52,202212,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2022,12,Desember,Musim Hujan,True
+78,693,55,202212,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2022,12,Desember,Musim Hujan,True
+79,699,3,202301,1,1,0.9603,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2023,1,Januari,Musim Hujan,True
+80,708,12,202301,1,0,0.2543,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2023,1,Januari,Musim Hujan,True
+81,709,13,202301,1,1,0.792,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2023,1,Januari,Musim Hujan,True
+82,710,14,202301,0,1,0.919,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2023,1,Januari,Musim Hujan,True
+83,736,40,202301,0,1,0.4938,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2023,1,Januari,Musim Hujan,True
+84,745,49,202301,1,0,0.2971,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2023,1,Januari,Musim Hujan,True
+85,747,51,202301,0,1,0.5279,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2023,1,Januari,Musim Hujan,True
+86,789,35,202302,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2023,2,Februari,Musim Hujan,True
+87,806,52,202302,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2023,2,Februari,Musim Hujan,True
+88,811,57,202302,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Teluknaga,-6.0499,106.6582,2023,2,Februari,Musim Hujan,True
+89,823,11,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Karangbahagia,-6.2172,107.197,2023,3,Maret,Musim Hujan,True
+90,829,17,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2023,3,Maret,Musim Hujan,True
+91,832,20,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2023,3,Maret,Musim Hujan,True
+92,839,27,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,3,Maret,Musim Hujan,True
+93,841,29,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2023,3,Maret,Musim Hujan,True
+94,862,50,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2023,3,Maret,Musim Hujan,True
+95,868,56,202303,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2023,3,Maret,Musim Hujan,True
+96,875,5,202304,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2023,4,April,Musim Kemarau,True
+97,893,23,202304,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2023,4,April,Musim Kemarau,True
+98,899,29,202304,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2023,4,April,Musim Kemarau,True
+99,909,39,202304,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2023,4,April,Musim Kemarau,True
+100,922,52,202304,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2023,4,April,Musim Kemarau,True
+101,929,1,202305,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2023,5,Mei,Musim Kemarau,True
+102,955,27,202305,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,5,Mei,Musim Kemarau,True
+103,975,47,202305,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pakuhaji,-6.0602,106.6063,2023,5,Mei,Musim Kemarau,True
+104,984,56,202305,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2023,5,Mei,Musim Kemarau,True
+105,998,12,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2023,6,Juni,Musim Kemarau,True
+106,999,13,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2023,6,Juni,Musim Kemarau,True
+107,1000,14,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2023,6,Juni,Musim Kemarau,True
+108,1003,17,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2023,6,Juni,Musim Kemarau,True
+109,1010,24,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2023,6,Juni,Musim Kemarau,True
+110,1021,35,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2023,6,Juni,Musim Kemarau,True
+111,1036,50,202306,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2023,6,Juni,Musim Kemarau,True
+112,1045,1,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2023,7,Juli,Musim Kemarau,True
+113,1062,18,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2023,7,Juli,Musim Kemarau,True
+114,1071,27,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,7,Juli,Musim Kemarau,True
+115,1073,29,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2023,7,Juli,Musim Kemarau,True
+116,1083,39,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2023,7,Juli,Musim Kemarau,True
+117,1099,55,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2023,7,Juli,Musim Kemarau,True
+118,1100,56,202307,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2023,7,Juli,Musim Kemarau,True
+119,1105,3,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2023,8,Agustus,Musim Kemarau,True
+120,1116,14,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2023,8,Agustus,Musim Kemarau,True
+121,1126,24,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2023,8,Agustus,Musim Kemarau,True
+122,1127,25,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2023,8,Agustus,Musim Kemarau,True
+123,1128,26,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2023,8,Agustus,Musim Kemarau,True
+124,1129,27,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,8,Agustus,Musim Kemarau,True
+125,1137,35,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2023,8,Agustus,Musim Kemarau,True
+126,1141,39,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2023,8,Agustus,Musim Kemarau,True
+127,1142,40,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2023,8,Agustus,Musim Kemarau,True
+128,1143,41,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kresek,-6.1444,106.4044,2023,8,Agustus,Musim Kemarau,True
+129,1147,45,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2023,8,Agustus,Musim Kemarau,True
+130,1158,56,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2023,8,Agustus,Musim Kemarau,True
+131,1159,57,202308,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Teluknaga,-6.0499,106.6582,2023,8,Agustus,Musim Kemarau,True
+132,1171,11,202309,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Karangbahagia,-6.2172,107.197,2023,9,September,Musim Kemarau,True
+133,1183,23,202309,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2023,9,September,Musim Kemarau,True
+134,1200,40,202309,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2023,9,September,Musim Kemarau,True
+135,1202,42,202309,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2023,9,September,Musim Kemarau,True
+136,1207,47,202309,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pakuhaji,-6.0602,106.6063,2023,9,September,Musim Kemarau,True
+137,1230,12,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2023,10,Oktober,Musim Hujan,True
+138,1231,13,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2023,10,Oktober,Musim Hujan,True
+139,1236,18,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2023,10,Oktober,Musim Hujan,True
+140,1244,26,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2023,10,Oktober,Musim Hujan,True
+141,1245,27,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,10,Oktober,Musim Hujan,True
+142,1263,45,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2023,10,Oktober,Musim Hujan,True
+143,1273,55,202310,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2023,10,Oktober,Musim Hujan,True
+144,1279,3,202311,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2023,11,November,Musim Hujan,True
+145,1301,25,202311,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2023,11,November,Musim Hujan,True
+146,1311,35,202311,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2023,11,November,Musim Hujan,True
+147,1315,39,202311,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2023,11,November,Musim Hujan,True
+148,1318,42,202311,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2023,11,November,Musim Hujan,True
+149,1337,3,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2023,12,Desember,Musim Hujan,True
+150,1346,12,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2023,12,Desember,Musim Hujan,True
+151,1351,17,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2023,12,Desember,Musim Hujan,True
+152,1352,18,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2023,12,Desember,Musim Hujan,True
+153,1358,24,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2023,12,Desember,Musim Hujan,True
+154,1359,25,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2023,12,Desember,Musim Hujan,True
+155,1361,27,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2023,12,Desember,Musim Hujan,True
+156,1362,28,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2023,12,Desember,Musim Hujan,True
+157,1385,51,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2023,12,Desember,Musim Hujan,True
+158,1390,56,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2023,12,Desember,Musim Hujan,True
+159,1391,57,202312,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Teluknaga,-6.0499,106.6582,2023,12,Desember,Musim Hujan,True
+160,1405,13,202401,1,1,0.6959,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2024,1,Januari,Musim Hujan,True
+161,1421,29,202401,0,1,0.4852,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2024,1,Januari,Musim Hujan,True
+162,1427,35,202401,0,0,0.0778,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2024,1,Januari,Musim Hujan,True
+163,1443,51,202401,0,1,0.5501,3,3 - Compound Flood,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2024,1,Januari,Musim Hujan,True
+164,1451,1,202402,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2024,2,Februari,Musim Hujan,True
+165,1473,23,202402,0,0,0.015,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tarumajaya,-6.1219,106.9975,2024,2,Februari,Musim Hujan,True
+166,1477,27,202402,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2024,2,Februari,Musim Hujan,True
+167,1490,40,202402,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2024,2,Februari,Musim Hujan,True
+168,1511,3,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2024,3,Maret,Musim Hujan,True
+169,1519,11,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Karangbahagia,-6.2172,107.197,2024,3,Maret,Musim Hujan,True
+170,1525,17,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2024,3,Maret,Musim Hujan,True
+171,1528,20,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2024,3,Maret,Musim Hujan,True
+172,1536,28,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2024,3,Maret,Musim Hujan,True
+173,1537,29,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2024,3,Maret,Musim Hujan,True
+174,1553,45,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2024,3,Maret,Musim Hujan,True
+175,1557,49,202403,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2024,3,Maret,Musim Hujan,True
+176,1560,52,202403,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2024,3,Maret,Musim Hujan,True
+177,1578,12,202404,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2024,4,April,Musim Kemarau,True
+178,1585,19,202404,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukawangi,-6.1187,107.091,2024,4,April,Musim Kemarau,True
+179,1586,20,202404,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2024,4,April,Musim Kemarau,True
+180,1622,56,202404,0,0,0.005,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2024,4,April,Musim Kemarau,True
+181,1641,17,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2024,5,Mei,Musim Kemarau,True
+182,1642,18,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2024,5,Mei,Musim Kemarau,True
+183,1644,20,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambelang,-6.167,107.1273,2024,5,Mei,Musim Kemarau,True
+184,1649,25,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2024,5,Mei,Musim Kemarau,True
+185,1668,44,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mauk,-6.058,106.5207,2024,5,Mei,Musim Kemarau,True
+186,1676,52,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2024,5,Mei,Musim Kemarau,True
+187,1679,55,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2024,5,Mei,Musim Kemarau,True
+188,1681,57,202405,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Teluknaga,-6.0499,106.6582,2024,5,Mei,Musim Kemarau,True
+189,1683,1,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2024,6,Juni,Musim Kemarau,True
+190,1687,5,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2024,6,Juni,Musim Kemarau,True
+191,1695,13,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2024,6,Juni,Musim Kemarau,True
+192,1699,17,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2024,6,Juni,Musim Kemarau,True
+193,1710,28,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2024,6,Juni,Musim Kemarau,True
+194,1721,39,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2024,6,Juni,Musim Kemarau,True
+195,1729,47,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pakuhaji,-6.0602,106.6063,2024,6,Juni,Musim Kemarau,True
+196,1738,56,202406,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2024,6,Juni,Musim Kemarau,True
+197,1754,14,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2024,7,Juli,Musim Kemarau,True
+198,1779,39,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kemiri,-6.0878,106.4638,2024,7,Juli,Musim Kemarau,True
+199,1782,42,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2024,7,Juli,Musim Kemarau,True
+200,1784,44,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mauk,-6.058,106.5207,2024,7,Juli,Musim Kemarau,True
+201,1789,49,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pasarkemis,-6.1589,106.5525,2024,7,Juli,Musim Kemarau,True
+202,1790,50,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2024,7,Juli,Musim Kemarau,True
+203,1795,55,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2024,7,Juli,Musim Kemarau,True
+204,1796,56,202407,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2024,7,Juli,Musim Kemarau,True
+205,1799,1,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Babelan,-6.1257,107.0341,2024,8,Agustus,Musim Kemarau,True
+206,1803,5,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2024,8,Agustus,Musim Kemarau,True
+207,1811,13,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2024,8,Agustus,Musim Kemarau,True
+208,1824,26,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Koja,-6.1215,106.905,2024,8,Agustus,Musim Kemarau,True
+209,1827,29,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Tanjungpriok,-6.1319,106.875,2024,8,Agustus,Musim Kemarau,True
+210,1838,40,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kosambi,-6.0809,106.685,2024,8,Agustus,Musim Kemarau,True
+211,1848,50,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Rajeg,-6.1163,106.5103,2024,8,Agustus,Musim Kemarau,True
+212,1850,52,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatantimur,-6.1199,106.6084,2024,8,Agustus,Musim Kemarau,True
+213,1855,57,202408,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Teluknaga,-6.0499,106.6582,2024,8,Agustus,Musim Kemarau,True
+214,1861,5,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2024,9,September,Musim Kemarau,True
+215,1873,17,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2024,9,September,Musim Kemarau,True
+216,1881,25,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Kelapagading,-6.161,106.9037,2024,9,September,Musim Kemarau,True
+217,1883,27,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Pademangan,-6.1301,106.8381,2024,9,September,Musim Kemarau,True
+218,1891,35,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Gunungkaler,-6.0957,106.3742,2024,9,September,Musim Kemarau,True
+219,1900,44,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mauk,-6.058,106.5207,2024,9,September,Musim Kemarau,True
+220,1901,45,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Mekarbaru,-6.062,106.3871,2024,9,September,Musim Kemarau,True
+221,1907,51,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2024,9,September,Musim Kemarau,True
+222,1911,55,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2024,9,September,Musim Kemarau,True
+223,1912,56,202409,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2024,9,September,Musim Kemarau,True
+224,1917,3,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2024,10,Oktober,Musim Hujan,True
+225,1919,5,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2024,10,Oktober,Musim Hujan,True
+226,1926,12,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2024,10,Oktober,Musim Hujan,True
+227,1928,14,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Pebayuran,-6.1593,107.2485,2024,10,Oktober,Musim Hujan,True
+228,1932,18,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2024,10,Oktober,Musim Hujan,True
+229,1936,22,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Tambunutara,-6.1927,107.0611,2024,10,Oktober,Musim Hujan,True
+230,1938,24,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Cilincing,-6.1243,106.9421,2024,10,Oktober,Musim Hujan,True
+231,1961,47,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Pakuhaji,-6.0602,106.6063,2024,10,Oktober,Musim Hujan,True
+232,1969,55,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukadiri,-6.0699,106.559,2024,10,Oktober,Musim Hujan,True
+233,1970,56,202410,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sukamulya,-6.1604,106.4362,2024,10,Oktober,Musim Hujan,True
+234,1975,3,202411,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cabangbungin,-6.0781,107.1363,2024,11,November,Musim Hujan,True
+235,1977,5,202411,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Cibitung,-6.2357,107.1004,2024,11,November,Musim Hujan,True
+236,1984,12,202411,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2024,11,November,Musim Hujan,True
+237,1985,13,202411,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2024,11,November,Musim Hujan,True
+238,1989,17,202411,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukakarya,-6.1449,107.1856,2024,11,November,Musim Hujan,True
+239,2023,51,202411,0,0,0.01,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Sepatan,-6.1183,106.5801,2024,11,November,Musim Hujan,True
+240,2042,12,202412,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Kedungwaringin,-6.2516,107.2483,2024,12,Desember,Musim Hujan,True
+241,2043,13,202412,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Muaragembong,-6.0033,107.0499,2024,12,Desember,Musim Hujan,True
+242,2048,18,202412,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Bekasi,Sukatani,-6.1918,107.1559,2024,12,Desember,Musim Hujan,True
+243,2058,28,202412,0,0,0.095,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Jakarta Utara,Penjaringan,-6.115,106.7639,2024,12,Desember,Musim Hujan,True
+244,2071,41,202412,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kresek,-6.1444,106.4044,2024,12,Desember,Musim Hujan,True
+245,2072,42,202412,0,0,0.0,0,0 - Aman,0.35,rf_two_stage_v1,2026-11-26,Tangerang,Kronjo,-6.0703,106.4282,2024,12,Desember,Musim Hujan,True
