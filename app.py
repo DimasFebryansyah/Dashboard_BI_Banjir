@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -60,6 +60,21 @@ st.markdown(
     div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
         color: #A3A8B8 !important;
     }
+    @media (max-width: 1200px) {
+        div[data-testid="stMetric"] {
+            padding: 10px;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+            font-size: 0.75rem;
+            line-height: 1.2;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+            font-size: 1.35rem;
+        }
+    }
 </style>
 """,
     unsafe_allow_html=True,
@@ -68,14 +83,14 @@ st.markdown(
 # ==============================================================================
 # LOAD DATA MART (CACHED UNTUK PERFORMA CEPAT)
 # ==============================================================================
-DATA_DIR = "streamlit_data"
+DATA_DIR = Path(__file__).resolve().parent / "streamlit_data"
 
 
 @st.cache_data
 def load_all_data():
-    obs = pd.read_csv(os.path.join(DATA_DIR, "mart_observasi.csv"), parse_dates=["periode"])
-    pred = pd.read_csv(os.path.join(DATA_DIR, "mart_prediksi.csv"))
-    clus = pd.read_csv(os.path.join(DATA_DIR, "mart_klaster.csv"))
+    obs = pd.read_csv(DATA_DIR / "mart_observasi.csv", parse_dates=["periode"])
+    pred = pd.read_csv(DATA_DIR / "mart_prediksi.csv")
+    clus = pd.read_csv(DATA_DIR / "mart_klaster.csv")
     obs["is_anomaly"] = obs["is_anomaly"].astype(bool)
     obs["zona"] = np.where(obs["is_coastal_zone"].astype(bool), "Pesisir", "Non-pesisir")
     clus["zona"] = np.where(clus["is_coastal_zone"].astype(bool), "Pesisir", "Non-pesisir")
@@ -175,11 +190,11 @@ with tab1:
     n_banjir = int(df["banjir"].sum())
     n_compound = int((df["trigger_label"] == 3).sum())
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Total observasi (kecamatan-bulan)", f"{n_obs:,}")
-    c2.metric("Kejadian banjir tercatat", f"{n_banjir:,}")
-    c3.metric("% observasi banjir", f"{n_banjir / n_obs * 100:.1f}%")
-    c4.metric("Kejadian compound flood", f"{n_compound:,}")
-    c5.metric("Rata-rata skor risiko majemuk", f"{df['compound_risk_score'].mean():.2f}")
+    c1.metric("Observasi", f"{n_obs:,}")
+    c2.metric("Banjir", f"{n_banjir:,}")
+    c3.metric("% Banjir", f"{n_banjir / n_obs * 100:.1f}%")
+    c4.metric("Compound", f"{n_compound:,}")
+    c5.metric("Skor risiko", f"{df['compound_risk_score'].mean():.2f}")
 
     # --- Temuan utama (dihitung dinamis dari filter aktif) ---
     if n_banjir > 0:
@@ -612,19 +627,43 @@ with tab5:
             st.subheader("Distribusi probabilitas risiko")
             dd = df_p.copy()
             dd["aktual"] = np.where(dd["actual_banjir"] == 1, "Banjir", "Aman")
-            fig_h = px.histogram(
-                dd, x="risk_probability", color="aktual", nbins=25, barmode="overlay", opacity=0.75,
+            fig_h = px.strip(
+                dd, x="risk_probability", y="aktual", color="aktual", orientation="h",
+                stripmode="overlay", category_orders={"aktual": ["Aman", "Banjir"]},
+                hover_name="kecamatan",
+                hover_data={
+                    "kabupaten_kota": True,
+                    "year": True,
+                    "month_name": True,
+                    "risk_probability": ":.3f",
+                    "aktual": True,
+                },
                 color_discrete_map={"Aman": NEUTRAL_GRAY, "Banjir": ALERT_RED},
                 labels={"risk_probability": "Probabilitas banjir", "aktual": "Kondisi aktual"},
                 template="plotly_dark",
             )
-            fig_h.add_vline(x=float(dd["decision_threshold"].iloc[0]), line_dash="dash", line_color="#FFFFFF")
+            threshold = float(dd["decision_threshold"].iloc[0])
+            fig_h.update_traces(jitter=0.55, pointpos=0, marker=dict(size=7), opacity=0.65)
+            fig_h.add_vline(
+                x=threshold, line_dash="dash", line_color=PRIMARY_BLUE, line_width=2,
+                annotation_text=f"Ambang {threshold:.0%}", annotation_position="top",
+                annotation_font_color=PRIMARY_BLUE,
+            )
+            fig_h.update_xaxes(range=[0, 1], tickformat=".0%")
+            fig_h.update_yaxes(title=None)
+            fig_h.update_layout(showlegend=False)
             style_fig(fig_h, 340)
             st.plotly_chart(fig_h, width="stretch")
+            st.caption(
+                f"Tiap titik adalah satu observasi data uji; garis putus-putus menandai ambang "
+                f"{threshold:.0%}. Titik di sebelah kanan ambang diprediksi banjir."
+            )
             show_visual_guide("distribusi probabilitas", [
-                ("Sumbu mendatar", "Probabilitas banjir yang diberikan model, dari 0 sampai 1."),
-                ("Garis putus-putus", "Ambang keputusan; di kanan garis dianggap berisiko banjir."),
-                ("Cara membaca", "Model yang baik memisahkan batang merah (banjir) ke kanan dan abu-abu (aman) ke kiri."),
+                ("Sumbu mendatar", "Probabilitas banjir dari 0% sampai 100%."),
+                ("Setiap titik", "Satu observasi data uji; posisi vertikal digeser sedikit agar titik yang bertumpuk tetap terlihat."),
+                ("Warna", "Kondisi aktual: abu-abu aman dan merah banjir."),
+                ("Garis putus-putus", "Ambang keputusan; titik di kanan garis diprediksi banjir."),
+                ("Cara membaca", "Titik merah di kiri ambang adalah banjir yang terlewat; titik abu-abu di kanan adalah alarm palsu."),
             ])
 
         st.markdown("---")
@@ -647,22 +686,28 @@ with tab5:
 # TAB 6: PERINGATAN DINI
 # ==============================================================================
 with tab6:
-    st.subheader("Peringatan dini: kecamatan dengan probabilitas banjir tertinggi")
-    st.caption(
-        "Tingkat peringatan dibuat dari probabilitas model pada data uji (bukan prakiraan masa depan). "
-        "Ambang Awas = ambang keputusan model; Siaga = 70% dari ambang; Waspada = 40% dari ambang."
-    )
+    st.subheader("Ringkasan risiko pada data uji")
     if df_p.empty:
         st.info("Tidak ada data prediksi untuk filter yang dipilih.")
     else:
         thr = float(df_p["decision_threshold"].iloc[0])
+        siaga_thr = 0.7 * thr
+        waspada_thr = 0.4 * thr
+        st.info(
+            "Ini ringkasan hasil pada data uji historis, bukan peringatan untuk kondisi saat ini "
+            "atau prakiraan masa depan."
+        )
+        st.caption(
+            f"Ambang level: Awas ≥ {thr:.0%} · Siaga ≥ {siaga_thr:.1%} · "
+            f"Waspada ≥ {waspada_thr:.1%} · Normal < {waspada_thr:.1%}."
+        )
 
         def level(p):
             if p >= thr:
                 return "Awas"
-            if p >= 0.7 * thr:
+            if p >= siaga_thr:
                 return "Siaga"
-            if p >= 0.4 * thr:
+            if p >= waspada_thr:
                 return "Waspada"
             return "Normal"
 
@@ -676,35 +721,109 @@ with tab6:
         for col, lv in zip(l_cols, LEVEL_ORDER):
             col.metric(lv, f"{int((w['level'] == lv).sum()):,}")
 
-        cl, cr = st.columns([1.2, 1])
-        with cl:
-            rk = (w.groupby(["kecamatan", "kabupaten_kota"], as_index=False)
-                  .agg(prob_maks=("risk_probability", "max"), prob_rata=("risk_probability", "mean"),
-                       banjir=("actual_banjir", "sum"))
-                  .sort_values("prob_maks", ascending=False).head(10))
-            rk["level"] = rk["prob_maks"].apply(level)
-            fig_rk = px.bar(
-                rk.sort_values("prob_maks"), x="prob_maks", y="kecamatan", orientation="h",
-                color="level", color_discrete_map=LEVEL_COLORS, category_orders={"level": LEVEL_ORDER},
-                labels={"prob_maks": "Probabilitas maksimum", "kecamatan": "Kecamatan", "level": "Level"},
-                hover_data={"kabupaten_kota": True, "prob_rata": ":.2f", "banjir": True},
-                template="plotly_dark",
+        st.markdown("---")
+        st.subheader("10 kecamatan dengan probabilitas tertinggi")
+        rk = (
+            w.groupby(["kecamatan", "kabupaten_kota"], as_index=False)
+            .agg(
+                prob_maks=("risk_probability", "max"),
+                prob_rata=("risk_probability", "mean"),
+                banjir=("actual_banjir", "sum"),
+                observasi=("risk_probability", "size"),
             )
-            fig_rk.add_vline(x=thr, line_dash="dash", line_color="#FFFFFF")
-            style_fig(fig_rk, 400)
-            st.plotly_chart(fig_rk, width="stretch")
-        with cr:
-            cal = w.pivot_table(index="kabupaten_kota", columns="month", values="risk_probability", aggfunc="max")
-            cal = cal.reindex(columns=range(1, 13))
-            cal.columns = [BULAN[c] for c in cal.columns]
-            fig_cal = px.imshow(cal, aspect="auto", color_continuous_scale="YlOrRd",
-                                labels=dict(x="Bulan", y="Kab/Kota", color="Prob. maks"),
-                                template="plotly_dark")
-            style_fig(fig_cal, 400)
-            st.plotly_chart(fig_cal, width="stretch")
+            .sort_values("prob_maks", ascending=False)
+            .head(10)
+        )
+        rk["level"] = rk["prob_maks"].apply(level)
+        rk["label_prob"] = rk["prob_maks"].map(lambda p: f"{p:.0%}")
+        fig_rk = px.bar(
+            rk,
+            x="prob_maks",
+            y="kecamatan",
+            text="label_prob",
+            orientation="h",
+            color="level",
+            color_discrete_map=LEVEL_COLORS,
+            category_orders={"level": LEVEL_ORDER},
+            labels={
+                "prob_maks": "Probabilitas maksimum",
+                "kecamatan": "Kecamatan",
+                "level": "Level risiko",
+            },
+            hover_data={
+                "kabupaten_kota": True,
+                "prob_rata": ":.1%",
+                "banjir": True,
+                "observasi": True,
+                "label_prob": False,
+            },
+            template="plotly_dark",
+        )
+        fig_rk.update_traces(textposition="outside", textfont_color="#263238", cliponaxis=False)
+        fig_rk.add_vline(
+            x=thr,
+            line_dash="dash",
+            line_color=PRIMARY_BLUE,
+            line_width=2,
+            annotation_text=f"Ambang Awas {thr:.0%}",
+            annotation_position="top",
+            annotation_font_color=PRIMARY_BLUE,
+        )
+        fig_rk.update_xaxes(range=[0, 1.12], tickformat=".0%")
+        fig_rk.update_yaxes(autorange="reversed")
+        style_fig(fig_rk, 460)
+        fig_rk.update_layout(
+            legend=dict(
+                title="Level risiko",
+                orientation="h",
+                x=0.5,
+                xanchor="center",
+                y=1.2,
+                yanchor="bottom",
+            ),
+            margin=dict(l=10, r=10, t=85, b=55),
+        )
+        st.plotly_chart(fig_rk, width="stretch")
+        st.caption(
+            "Batang menunjukkan probabilitas tertinggi yang tercatat untuk tiap kecamatan pada data uji "
+            "sesuai filter. Arahkan kursor untuk melihat rata-rata probabilitas, jumlah observasi, "
+            "dan banjir aktual."
+        )
+
+        st.markdown("---")
+        st.subheader("Detail observasi berstatus Waspada ke atas")
+        alerts = w[w["level"] != "Normal"].sort_values("risk_probability", ascending=False)
+        if alerts.empty:
+            st.info("Tidak ada observasi berstatus Waspada atau lebih pada filter yang dipilih.")
+        else:
+            alert_table = alerts[
+                [
+                    "periode",
+                    "kabupaten_kota",
+                    "kecamatan",
+                    "risk_probability",
+                    "level",
+                    "actual_banjir",
+                ]
+            ].copy()
+            alert_table["risk_probability"] = alert_table["risk_probability"].map(
+                lambda p: f"{p:.1%}"
+            )
+            alert_table["actual_banjir"] = alert_table["actual_banjir"].map(
+                {1: "Banjir", 0: "Tidak banjir"}
+            )
+            alert_table.columns = [
+                "Periode",
+                "Kabupaten / Kota",
+                "Kecamatan",
+                "Probabilitas",
+                "Level",
+                "Kondisi aktual",
+            ]
+            st.dataframe(alert_table, width="stretch", hide_index=True)
         show_visual_guide("peringatan dini", [
-            ("Level", "Awas: probabilitas di atas ambang model. Siaga dan Waspada: mendekati ambang. Normal: rendah."),
-            ("Batang", "Probabilitas tertinggi tiap kecamatan; garis putus-putus adalah ambang keputusan."),
-            ("Kalender", "Probabilitas tertinggi per kabupaten/kota dan bulan; bulan gelap perlu disiagakan."),
-            ("Catatan", "Data uji hanya 6 kejadian banjir, jadi level ini indikatif, bukan prakiraan operasional."),
+            ("Level", "Awas, Siaga, Waspada, dan Normal ditentukan dari ambang probabilitas yang ditampilkan."),
+            ("Peringkat", "Probabilitas maksimum per kecamatan; garis vertikal menunjukkan ambang Awas."),
+            ("Detail observasi", "Tanggal, wilayah, level, probabilitas model, dan kondisi banjir aktual."),
+            ("Catatan", "Seluruh isi tab ini merangkum data uji historis dan bukan prakiraan operasional."),
         ])
