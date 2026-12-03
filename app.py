@@ -215,7 +215,7 @@ with tab1:
         ("Observasi", "Satu baris data berisi satu kecamatan pada satu bulan."),
         ("Kejadian banjir", "Jumlah observasi kecamatan-bulan yang tercatat banjir (banjir = 1)."),
         ("Compound flood", "Banjir yang dipicu bersamaan oleh hujan tinggi dan pasang laut tinggi (label pemicu 3)."),
-        ("Skor risiko majemuk", "Gabungan indeks hujan dan indeks pasang laut. Nilai sekitar 1 atau lebih menandakan kondisi mendekati atau melampaui ambang kuartil ketiga (Q3)."),
+        ("Skor risiko majemuk", "Gabungan indeks hujan dan indeks pasang laut. Nilai yang lebih tinggi menunjukkan gabungan kondisi pemicu yang lebih kuat."),
     ])
 
     st.markdown("---")
@@ -404,45 +404,204 @@ with tab3:
     st.markdown("---")
     cl, cr = st.columns([1.3, 1])
     with cl:
-        st.subheader("Indeks hujan dan indeks pasang laut")
-        sc = df.copy()
-        sc["trigger_desc"] = pd.Categorical(sc["trigger_desc"], categories=list(TRIGGER_COLORS), ordered=True)
-        sc = sc.sort_values("trigger_desc")
-        fig_sc = px.scatter(
-            sc, x="rain_index", y="sea_index", color="trigger_desc",
-            color_discrete_map=TRIGGER_COLORS, opacity=0.75,
-            hover_data={"kecamatan": True, "periode": "|%b %Y", "compound_risk_score": ":.2f"},
-            labels={"rain_index": "Indeks hujan (x Q3)", "sea_index": "Indeks pasang laut (x Q3)",
-                    "trigger_desc": "Kondisi"},
-            template="plotly_dark",
+        st.subheader("Compound flood pada kombinasi hujan dan pasang")
+        quadrant_data = df.assign(
+            hujan_kategori=np.where(df["rain_index"] >= 1, "Hujan tinggi", "Hujan rendah"),
+            pasang_kategori=np.where(df["sea_index"] >= 1, "Pasang tinggi", "Pasang rendah"),
         )
-        fig_sc.add_vline(x=1.0, line_dash="dash", line_color="#FFFFFF", opacity=0.5)
-        fig_sc.add_hline(y=1.0, line_dash="dash", line_color="#FFFFFF", opacity=0.5)
-        style_fig(fig_sc, 430)
-        st.plotly_chart(fig_sc, width="stretch")
-        show_visual_guide("sebaran indeks", [
-            ("Sumbu mendatar", "Curah hujan dibagi ambang kuartil ketiga (Q3). Nilai 1 berarti tepat di ambang."),
-            ("Sumbu tegak", "Tinggi muka laut dibagi ambang Q3 dengan cara yang sama."),
-            ("Garis putus-putus", "Ambang Q3 untuk masing-masing indeks."),
-            ("Titik merah", "Compound flood; umumnya berada di kanan atas garis, yaitu hujan dan pasang laut sama-sama tinggi."),
-            ("Titik abu-abu", "Observasi aman tanpa banjir."),
+        hujan_order = ["Hujan rendah", "Hujan tinggi"]
+        pasang_order = ["Pasang rendah", "Pasang tinggi"]
+        quadrant = (
+            quadrant_data.groupby(["hujan_kategori", "pasang_kategori"], as_index=False)
+            .agg(
+                observasi=("observation_id", "count"),
+                banjir=("banjir", "sum"),
+                compound=("trigger_label", lambda s: int((s == 3).sum())),
+            )
+        )
+        all_quadrants = pd.MultiIndex.from_product(
+            [hujan_order, pasang_order],
+            names=["hujan_kategori", "pasang_kategori"],
+        )
+        quadrant = (
+            quadrant.set_index(["hujan_kategori", "pasang_kategori"])
+            .reindex(all_quadrants, fill_value=0)
+            .reset_index()
+        )
+        quadrant["compound_rate"] = np.where(
+            quadrant["observasi"] > 0,
+            quadrant["compound"] / quadrant["observasi"] * 100,
+            np.nan,
+        )
+        rates = quadrant.pivot(
+            index="hujan_kategori", columns="pasang_kategori", values="compound_rate"
+        ).reindex(index=hujan_order, columns=pasang_order)
+        observation_counts = quadrant.pivot(
+            index="hujan_kategori", columns="pasang_kategori", values="observasi"
+        ).reindex(index=hujan_order, columns=pasang_order)
+        flood_counts = quadrant.pivot(
+            index="hujan_kategori", columns="pasang_kategori", values="banjir"
+        ).reindex(index=hujan_order, columns=pasang_order)
+        compound_counts = quadrant.pivot(
+            index="hujan_kategori", columns="pasang_kategori", values="compound"
+        ).reindex(index=hujan_order, columns=pasang_order)
+        customdata = np.stack(
+            [observation_counts.to_numpy(), flood_counts.to_numpy(), compound_counts.to_numpy()],
+            axis=-1,
+        )
+        fig_matrix = go.Figure(
+            go.Heatmap(
+                z=rates.to_numpy(),
+                x=pasang_order,
+                y=hujan_order,
+                zmin=0,
+                zmax=max(float(np.nanmax(rates.to_numpy())), 1.0),
+                colorscale="YlOrRd",
+                xgap=6,
+                ygap=6,
+                customdata=customdata,
+                colorbar=dict(title="Compound (%)", ticksuffix="%"),
+                hovertemplate=(
+                    "%{y}<br>%{x}<br>Observasi: %{customdata[0]:.0f}"
+                    "<br>Semua banjir: %{customdata[1]:.0f}"
+                    "<br>Compound flood: %{customdata[2]:.0f}"
+                    "<br>Compound per observasi: %{z:.1f}%<extra></extra>"
+                ),
+            )
+        )
+        for hujan_kelas in hujan_order:
+            for pasang_kelas in pasang_order:
+                rate = rates.loc[hujan_kelas, pasang_kelas]
+                if pd.notna(rate):
+                    fig_matrix.add_annotation(
+                        x=pasang_kelas,
+                        y=hujan_kelas,
+                        text=f"{rate:.1f}%",
+                        showarrow=False,
+                        font=dict(
+                            size=17,
+                            color="#ffffff" if rate >= 5 else "#263238",
+                        ),
+                    )
+        fig_matrix.update_xaxes(title_text="Kondisi pasang")
+        fig_matrix.update_yaxes(title_text="Kondisi hujan")
+        style_fig(fig_matrix, 380)
+        st.plotly_chart(fig_matrix, width="stretch")
+        total_compound = int(quadrant["compound"].sum())
+        high_high = quadrant[
+            (quadrant["hujan_kategori"] == "Hujan tinggi")
+            & (quadrant["pasang_kategori"] == "Pasang tinggi")
+        ].iloc[0]
+        high_high_count = int(high_high["compound"])
+        high_high_observations = int(high_high["observasi"])
+        if high_high_observations:
+            share_of_compound = (
+                high_high_count / total_compound if total_compound else 0.0
+            )
+            st.info(
+                f"Contoh kotak kanan atas: {high_high_count} dari "
+                f"{high_high_observations:,} observasi dengan hujan dan pasang tinggi "
+                f"tercatat sebagai compound flood ({high_high['compound_rate']:.1f}%). "
+                f"Ini mencakup {share_of_compound:.0%} dari {total_compound} "
+                "compound flood pada filter saat ini."
+            )
+        else:
+            st.info("Belum ada observasi dengan hujan dan pasang sama-sama tinggi pada filter ini.")
+        st.caption(
+            "Setiap kotak menunjukkan persentase observasi dalam kombinasi itu yang tercatat "
+            "sebagai compound flood. Warna lebih gelap berarti persentasenya lebih tinggi."
+        )
+        show_visual_guide("matriks kombinasi indeks", [
+            ("Hujan/pasang rendah", "Nilai indeks di bawah 1, yaitu di bawah ambang tinggi yang dipakai analisis."),
+            ("Hujan/pasang tinggi", "Nilai indeks 1 atau lebih, sesuai batas kategori tinggi yang dipakai dalam analisis ini."),
+            ("Angka di kotak", "Persentase observasi di kondisi tersebut yang tercatat sebagai compound flood; bukan peluang banjir besok."),
+            ("Warna", "Warna gelap menandakan persentase lebih tinggi. Arahkan kursor ke kotak untuk melihat jumlah observasi dan kejadian."),
         ])
     with cr:
-        st.subheader("Rata-rata skor risiko per kabupaten dan bulan")
-        hm = df.pivot_table(index="kabupaten_kota", columns="month", values="compound_risk_score", aggfunc="mean")
-        hm = hm.reindex(columns=range(1, 13))
-        hm.columns = [BULAN[c] for c in hm.columns]
-        fig_hm = px.imshow(
-            hm, aspect="auto", color_continuous_scale="YlOrRd",
-            labels=dict(x="Bulan", y="Kab/Kota", color="Skor risiko"), template="plotly_dark",
+        st.subheader("Jumlah compound flood per kabupaten/kota")
+        wilayah = (
+            df.groupby("kabupaten_kota", as_index=False)
+            .agg(
+                observasi=("observation_id", "count"),
+                banjir=("banjir", "sum"),
+                compound=("trigger_label", lambda s: int((s == 3).sum())),
+            )
+            .sort_values("compound", ascending=False)
         )
-        style_fig(fig_hm, 430)
-        st.plotly_chart(fig_hm, width="stretch")
-        show_visual_guide("peta panas musiman", [
-            ("Baris", "Kabupaten atau kota."),
-            ("Kolom", "Bulan dalam setahun, digabung dari semua tahun yang dipilih."),
-            ("Warna", "Semakin gelap, semakin tinggi rata-rata skor risiko."),
-            ("Cara membaca", "Cari bulan yang konsisten gelap untuk menentukan periode siaga."),
+        total_compound = int(wilayah["compound"].sum())
+        wilayah["bagian"] = (
+            wilayah["compound"] / total_compound if total_compound else 0.0
+        )
+        wilayah["label"] = wilayah.apply(
+            lambda row: f"{int(row['compound'])} ({row['bagian']:.0%})", axis=1
+        )
+        fig_wilayah = px.bar(
+            wilayah,
+            x="compound",
+            y="kabupaten_kota",
+            text="label",
+            orientation="h",
+            labels={
+                "compound": "Kejadian compound flood",
+                "kabupaten_kota": "Kabupaten / Kota",
+            },
+            hover_data={
+                "observasi": True,
+                "banjir": True,
+                "bagian": ":.1%",
+                "label": False,
+            },
+            color_discrete_sequence=[ALERT_RED],
+            template="plotly_dark",
+        )
+        fig_wilayah.update_traces(
+            textposition="outside", textfont_color="#263238", cliponaxis=False
+        )
+        fig_wilayah.update_xaxes(
+            range=[0, max(int(wilayah["compound"].max()) * 1.25, 1)],
+            dtick=max(int(wilayah["compound"].max()) // 5, 1),
+        )
+        fig_wilayah.update_yaxes(autorange="reversed")
+        style_fig(fig_wilayah, 380)
+        st.plotly_chart(fig_wilayah, width="stretch")
+        if total_compound:
+            top_wilayah = wilayah.iloc[0]
+            st.info(
+                f"{top_wilayah['kabupaten_kota']} mencatat {int(top_wilayah['compound'])} "
+                f"dari {total_compound} kejadian compound flood ({top_wilayah['bagian']:.0%}) "
+                "pada filter ini."
+            )
+        else:
+            st.info("Tidak ada kejadian compound flood pada filter yang dipilih.")
+        st.caption(
+            "Angka di ujung batang adalah jumlah kejadian; angka dalam kurung adalah bagian "
+            "wilayah itu dari seluruh compound flood pada filter saat ini."
+        )
+    with st.container(border=True):
+        st.subheader("Cara membaca kedua visual")
+        st.markdown(
+            "1. **Lihat kotak di kiri:** baris menunjukkan kondisi hujan, kolom menunjukkan "
+            "kondisi pasang. Kotak kanan atas berarti hujan tinggi dan pasang tinggi. "
+            "Nilai indeks **1 atau lebih** masuk kategori tinggi dalam analisis ini.\n"
+            "2. **Baca persentase dalam kotak:** persentase itu dihitung dari observasi pada "
+            "kombinasi tersebut. Contoh, 10% berarti sekitar 10 dari setiap 100 observasi "
+            "dengan kondisi itu tercatat sebagai compound flood. Ini ringkasan data historis, "
+            "bukan ramalan atau peluang untuk hari berikutnya.\n"
+            "3. **Lihat batang di kanan:** jumlah kejadian ditampilkan per kabupaten/kota. "
+            "Persentase dalam kurung adalah bagian wilayah itu dari semua compound flood "
+            "yang terlihat setelah filter dipilih—bukan persentase risiko wilayah.\n"
+            "4. **Periksa filter di sebelah kiri:** tahun, wilayah, musim, dan zona mengubah "
+            "angka pada kedua visual. Bandingkan visual hanya jika filter yang dipakai sama."
+        )
+        st.caption(
+            "Indeks adalah ukuran relatif dalam data, bukan curah hujan (mm) atau tinggi pasang "
+            "(cm). Hubungan yang terlihat tidak membuktikan bahwa satu faktor sendirian "
+            "menyebabkan banjir."
+        )
+        show_visual_guide("peringkat wilayah compound flood", [
+            ("Batang", "Jumlah observasi kecamatan-bulan yang berlabel compound flood."),
+            ("Persentase", "Bagian kejadian compound flood di kabupaten/kota itu dari total pada filter aktif."),
+            ("Arahkan kursor", "Menampilkan jumlah observasi dan seluruh kejadian banjir di wilayah tersebut."),
         ])
 
     st.markdown("---")
